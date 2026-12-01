@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5651d">
+  <title>Papan Pemuka — PreOrderKu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🧁 PreOrderKu</div>
+  <p class="tagline">Papan pemuka peniaga · Urus pre-order tanpa pening.</p>
+</header>
+
+<main class="wrap">
+
+  <div class="bar-pin">
+    <label class="visually-hidden" for="pin" style="margin:0">PIN pentadbir</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN pentadbir">
+    <button id="btnSimpanPin" class="btn btn-kecil" type="button">Simpan</button>
+  </div>
+  <p class="hint">PIN disimpan dalam sesi pelayar sahaja dan dihantar sebagai header <code>X-Admin-Pin</code>. Dalam ujian tempatan, PIN ini diabaikan oleh pelayan.</p>
+
+  <div class="penapis" role="group" aria-label="Penapis tarikh">
+    <button class="chip" type="button" data-julat="hari-ini" aria-pressed="true">Hari ini</button>
+    <button class="chip" type="button" data-julat="esok" aria-pressed="false">Esok</button>
+    <button class="chip" type="button" data-julat="tujuh-hari" aria-pressed="false">7 hari</button>
+    <button class="chip" type="button" data-julat="belum-diambil" aria-pressed="false">Semua belum diambil</button>
+    <button class="chip" type="button" id="btnMuatSemula">Muat semula</button>
+  </div>
+
+  <p id="stateMuat" class="state state-muat" hidden>Memuatkan pesanan…</p>
+  <p id="stateRalat" class="state state-ralat" hidden></p>
+  <p id="stateBerjaya" class="state state-berjaya" hidden></p>
+
+  <h2>Ringkasan item</h2>
+  <div id="ringkasanItem" class="ringkas"></div>
+
+  <h2>Senarai pesanan</h2>
+  <div id="senaraiOrder"></div>
+
+  <p class="nav-kecil"><a href="index.html">Halaman pesanan pelanggan</a></p>
+</main>
+
+<script src="config.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

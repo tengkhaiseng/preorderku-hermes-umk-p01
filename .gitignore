@@ -1,0 +1,26 @@
+# ── Rahsia & tetapan tempatan ──────────────────────────────
+config.js
+.env
+.env.*
+*.local
+
+# ── Vercel ────────────────────────────────────────────────
+.vercel
+
+# ── Alat & kebergantungan ─────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ── Editor & sistem ───────────────────────────────────────
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ── Fail sementara ────────────────────────────────────────
+*.tmp
+*.bak
+scratch/
+docs/scratch/

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5651d">
+  <title>PreOrderKu — Urus pre-order tanpa pening.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🧁 PreOrderKu</div>
+  <p class="tagline">Urus pre-order tanpa pening.</p>
+</header>
+
+<main class="wrap">
+
+  <!-- Keadaan awal -->
+  <p id="stateMuat" class="state state-muat">Memuatkan menu…</p>
+  <p id="stateRalat" class="state state-ralat" hidden></p>
+
+  <!-- Borang pesanan -->
+  <div id="borangPesanan" hidden>
+
+    <h2>1. Pilih menu</h2>
+    <div id="senaraiMenu" class="menu-list"></div>
+
+    <h2>2. Item dalam pesanan</h2>
+    <div id="troli" class="menu-list"></div>
+    <p id="troliKosong" class="hint">Belum ada item. Pilih menu di atas kemudian tekan “Tambah item”.</p>
+
+    <div id="troliRingkas" class="jumlah-kotak" hidden>
+      <div class="baris-jumlah besar"><span>Jumlah troli</span><span id="troliJumlah">RM 0.00</span></div>
+      <p class="hint" id="troliBilangan"></p>
+    </div>
+
+    <h2>3. Tarikh &amp; slot pickup</h2>
+    <label for="tarikh">Tarikh pickup</label>
+    <input id="tarikh" type="date" required>
+    <p id="infoTarikh" class="hint"></p>
+
+    <label>Slot pickup</label>
+    <div id="slotWrap" class="slots" role="group" aria-label="Pilihan slot pickup"></div>
+
+    <h2>4. Maklumat anda</h2>
+    <label for="nama">Nama</label>
+    <input id="nama" type="text" autocomplete="name" placeholder="Contoh: Siti Aminah" required>
+
+    <label for="telefon">Nombor telefon (WhatsApp)</label>
+    <input id="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0123456789" required>
+
+    <h2>5. Bayaran</h2>
+    <div class="pilihan">
+      <label><input type="radio" name="jenis" value="deposit" checked> Deposit</label>
+      <label><input type="radio" name="jenis" value="penuh"> Bayar penuh</label>
+    </div>
+
+    <div class="jumlah-kotak">
+      <div class="baris-jumlah"><span>Jumlah</span><span id="paparJumlah">RM 0.00</span></div>
+      <div class="baris-jumlah"><span>Perlu bayar sekarang</span><span id="paparDeposit">RM 0.00</span></div>
+      <div class="baris-jumlah besar"><span>Baki</span><span id="paparBaki">RM 0.00</span></div>
+    </div>
+
+    <div id="infoBank" class="nota-bank" hidden></div>
+
+    <label for="catatan">Catatan (pilihan, maksimum 300 aksara)</label>
+    <textarea id="catatan" maxlength="300" placeholder="Contoh: Tulisan pada kek: Selamat Hari Jadi"></textarea>
+    <p class="hint"><span id="kiraCatatan">0</span>/300</p>
+
+    <label>
+      <input id="pdpa" type="checkbox">
+      Saya setuju maklumat saya digunakan untuk memproses pesanan ini.
+    </label>
+
+    <!-- Honeypot: tersembunyi daripada manusia, diisi oleh bot -->
+    <div class="honeypot" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <p id="ralatBorang" class="state state-ralat" hidden></p>
+
+    <button id="btnHantar" class="btn btn-utama" type="button">Hantar pesanan</button>
+    <p class="hint">Peniaga akan menghubungi anda di WhatsApp untuk pengesahan.</p>
+  </div>
+
+  <!-- Skrin pengesahan -->
+  <section id="pengesahan" hidden>
+    <div class="kotak-sah">
+      <p class="label-kecil">Pesanan diterima</p>
+      <div id="paparNoOrder" class="no-order">PO-0000</div>
+      <p id="paparStatusSah" class="badge badge-tunggu">⚠️ Menunggu resit</p>
+
+      <div class="senarai-sah">
+        <div><span>Ringkasan</span><span id="sahRingkasan"></span></div>
+        <div><span>Pickup</span><span id="sahPickup"></span></div>
+        <div><span>Jumlah</span><span id="sahJumlah"></span></div>
+        <div><span>Baki</span><span id="sahBaki"></span></div>
+      </div>
+
+      <p class="amaran-screenshot">Sila screenshot skrin ini</p>
+
+      <a id="btnWa" class="btn btn-wa" href="#" target="_blank" rel="noopener">Hantar resit di WhatsApp</a>
+      <p class="hint">Selepas membuka WhatsApp, lampirkan gambar resit bayaran anda pada mesej tersebut.</p>
+    </div>
+  </section>
+
+  <p class="nav-kecil"><a href="dashboard.html">Papan pemuka peniaga</a></p>
+</main>
+
+<script src="config.js"></script>
+<script src="order.js"></script>
+</body>
+</html>
